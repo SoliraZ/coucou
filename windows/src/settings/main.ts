@@ -12,10 +12,11 @@ import {
 } from "../core/shortcuts";
 import { DEFAULT_SETTINGS, type Settings } from "../core/state";
 import { closedIsland } from "../core/closed";
+import { islandEdge } from "../core/position";
 import type { UpdateStatus } from "../core/update";
 import { SOUND_NAMES } from "../core/sound";
 import {
-  MAX_DECLARED, PILL_CATEGORIES, availablePills, chooseMainPill, isComingSoon, mainPillChoices,
+  HOST_OS, MAX_DECLARED, PILL_CATEGORIES, availablePills, chooseMainPill, isComingSoon, mainPillChoices,
   sanitizeDeclared, toggleDeclared, type PillDefinition,
 } from "../core/pills";
 import { h, clear } from "../views/dom";
@@ -1113,6 +1114,19 @@ function generalSection(): HTMLElement {
     void save();
   });
 
+  // Position (core/position.ts): the top or the bottom of the screen, above a
+  // bottom taskbar. Windows only: Linux keeps the island at the top.
+  const position = h("select", {}) as HTMLSelectElement;
+  position.append(
+    h("option", { value: "top", text: t("Top") }),
+    h("option", { value: "bottom", text: t("Bottom") }),
+  );
+  position.value = islandEdge(settings.islandPosition);
+  position.addEventListener("change", () => {
+    settings.islandPosition = position.value;
+    void save();
+  });
+
   const sound = toggle(settings.soundEnabled, (v) => { settings.soundEnabled = v; void save(); });
   const openOnHover = toggle(settings.openOnHover, (v) => { settings.openOnHover = v; void save(); });
   const autostart = toggle(settings.autostart, (v) => { settings.autostart = v; void save(); });
@@ -1126,6 +1140,7 @@ function generalSection(): HTMLElement {
       autoClose.value = String(Math.round(settings.autoCloseInterval));
     }
     if (document.activeElement !== hideAfter) hideAfter.value = hideAfterMinutes();
+    position.value = islandEdge(settings.islandPosition);
   };
   volume.addEventListener("blur", () => generalSync?.());
   autoClose.addEventListener("blur", () => generalSync?.());
@@ -1176,6 +1191,10 @@ function generalSection(): HTMLElement {
       h("label", { text: t("Island lives on") }),
       screen,
     ),
+    HOST_OS === "windows" ? h("div", { class: "row" },
+      h("label", { text: t("Position") }),
+      position,
+    ) : null,
     h("div", { class: "row" },
       h("label", { text: t("Launch at startup") }),
       autostart,

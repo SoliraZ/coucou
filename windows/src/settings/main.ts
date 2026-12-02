@@ -1056,6 +1056,20 @@ function generalSection(): HTMLElement {
     void save();
   });
 
+  // Hide after (absenceInterval, seconds): how long the compact island stays
+  // before it folds into the closed island. In minutes, as on the Mac.
+  const hideAfterMinutes = () => String(Math.max(1, Math.round(settings.absenceInterval / 60)));
+  const hideAfter = h("input", {
+    type: "number", min: "1", max: "60", step: "1",
+    value: hideAfterMinutes(),
+    style: "width:72px",
+  }) as HTMLInputElement;
+  hideAfter.addEventListener("change", () => {
+    settings.absenceInterval = Math.max(1, Math.min(60, Math.round(Number(hideAfter.value)) || 3)) * 60;
+    hideAfter.value = hideAfterMinutes();
+    void save();
+  });
+
   // The closed island (core/closed.ts): what stays at the top of the screen.
   const closed = h("select", {}) as HTMLSelectElement;
   closed.append(
@@ -1111,9 +1125,11 @@ function generalSection(): HTMLElement {
     if (document.activeElement !== autoClose) {
       autoClose.value = String(Math.round(settings.autoCloseInterval));
     }
+    if (document.activeElement !== hideAfter) hideAfter.value = hideAfterMinutes();
   };
   volume.addEventListener("blur", () => generalSync?.());
   autoClose.addEventListener("blur", () => generalSync?.());
+  hideAfter.addEventListener("blur", () => generalSync?.());
 
   return h(
     "section",
@@ -1150,6 +1166,11 @@ function generalSection(): HTMLElement {
       h("label", { text: t("Auto-close") }),
       autoClose,
       h("span", { class: "hint", text: t("seconds after you leave the island") }),
+    ),
+    h("div", { class: "row" },
+      h("label", { text: t("Hide after") }),
+      hideAfter,
+      h("span", { class: "hint", text: t("min without movement") }),
     ),
     h("div", { class: "row" },
       h("label", { text: t("Island lives on") }),

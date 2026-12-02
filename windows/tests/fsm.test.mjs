@@ -400,3 +400,55 @@ test("open on hover: an island opened by an alert keeps the normal delay", () =>
   seconds(2);
   assert.equal(fsm.state, "petit");
 });
+
+// ── Hide after delay from Settings (absenceInterval) ─────────────────────────
+
+/** The compact island, shown by the mouse and left: its hide countdown runs. */
+function leftCompact(delay) {
+  fsm.petitToHiddenDelay = delay;
+  fsm.mouseEntered();
+  fsm.mouseLeft();
+  assert.equal(fsm.state, "petit");
+}
+
+test("a configured Hide after delay replaces the default 60 seconds", () => {
+  leftCompact(180);
+  seconds(179);
+  assert.equal(fsm.state, "petit");
+  seconds(1);
+  assert.equal(fsm.state, "hidden");
+});
+
+test("editing Hide after while the compact island counts down replaces its timer", () => {
+  leftCompact(180);
+  seconds(10);
+  fsm.petitToHiddenDelay = 60;
+  seconds(59);
+  assert.equal(fsm.state, "petit");
+  seconds(1);
+  assert.equal(fsm.state, "hidden");
+});
+
+test("a Hide after edit while the compact island is hovered starts no countdown", () => {
+  fsm.mouseEntered();
+  fsm.petitToHiddenDelay = 60;
+  seconds(600);
+  assert.equal(fsm.state, "petit");
+});
+
+test("an invalid Hide after delay keeps the one in place", () => {
+  fsm.petitToHiddenDelay = 120;
+  fsm.petitToHiddenDelay = Number.NaN;
+  fsm.petitToHiddenDelay = -5;
+  assert.equal(fsm.petitToHiddenDelay, 120);
+});
+
+test("reveal hides again after the configured Hide after delay", () => {
+  fsm.petitToHiddenDelay = 120;
+  fsm.reveal();
+  assert.equal(fsm.state, "petit");
+  seconds(119);
+  assert.equal(fsm.state, "petit");
+  seconds(1);
+  assert.equal(fsm.state, "hidden");
+});

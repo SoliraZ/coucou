@@ -184,9 +184,15 @@ export function showsUpdateHint(waiting: boolean, state: BotStateName, pending: 
   return waiting && !pending && (state === "idle" || state === "sleeping");
 }
 
+/**
+ * The repository this build updates from: the fork's releases, not
+ * Louis-CFM/coucou's. Must match `update_repo!` in src-tauri/src/update.rs.
+ */
+export const RELEASES_REPO = "SoliraZ/coucou";
+
 /** The release page of this version, for "All changes". */
 export function releasePage(platform: "windows" | "linux", version: string): string {
-  return `https://github.com/Louis-CFM/coucou/releases/tag/${platform}-v${encodeURIComponent(version)}`;
+  return `https://github.com/${RELEASES_REPO}/releases/tag/${platform}-v${encodeURIComponent(version)}`;
 }
 
 /** Buy Mochi a coffee: the same Stripe link as the Coucou page (docs/index.html). */

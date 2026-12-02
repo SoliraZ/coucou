@@ -5,7 +5,7 @@
 // (again a day later at most if the card was left unanswered), or Settings →
 // General → Updates. "Check now" is a click, so it works either way. Once
 // allowed, Coucou looks at launch and every 6 hours: one unauthenticated
-// `GET /repos/Louis-CFM/coucou/releases`, no cookies, nothing about the user.
+// `GET /repos/<UPDATE_REPO>/releases` (this fork), no cookies, nothing about the user.
 //
 // Windows: the installer this copy came from — the per-user setup.exe in
 // %LOCALAPPDATA%\Coucou, the per-machine .msi under Program Files — is
@@ -29,9 +29,17 @@ use tauri::{AppHandle, Emitter};
 use crate::i18n::t;
 use crate::island::WINDOW_LABEL;
 
-pub const RELEASES_URL: &str = "https://api.github.com/repos/Louis-CFM/coucou/releases?per_page=30";
+/// The GitHub repository this build updates from: the fork's own releases, not
+/// Louis-CFM/coucou's, so an upstream release never replaces this build. Kept
+/// in one place; `src/whats-new/whats-new.ts` (`RELEASES_REPO`) must match.
+macro_rules! update_repo {
+    () => {
+        "SoliraZ/coucou"
+    };
+}
+pub const RELEASES_URL: &str = concat!("https://api.github.com/repos/", update_repo!(), "/releases?per_page=30");
 /// Where "What's new" goes when no release is known.
-pub const RELEASES_PAGE: &str = "https://github.com/Louis-CFM/coucou/releases";
+pub const RELEASES_PAGE: &str = concat!("https://github.com/", update_repo!(), "/releases");
 
 /// This platform's release tags: `windows-vX.Y.Z` / `linux-vX.Y.Z`. Never the
 /// rolling `windows-latest` / `linux-latest`, nor the Mac's `v…` or Android's.
@@ -803,6 +811,13 @@ pub fn update_open_page() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn updates_come_from_the_fork() {
+        assert_eq!(RELEASES_URL, "https://api.github.com/repos/SoliraZ/coucou/releases?per_page=30");
+        assert_eq!(RELEASES_PAGE, "https://github.com/SoliraZ/coucou/releases");
+        assert!(!RELEASES_URL.contains("Louis-CFM"));
+    }
 
     /// A trimmed `GET /releases` answer, as GitHub gave it on 2026-10-20: Mac,
     /// Linux, Android and Windows releases mixed, the rolling `*-latest` ones,

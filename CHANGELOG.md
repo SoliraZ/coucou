@@ -20,8 +20,8 @@ The first Windows release of the [SoliraZ/coucou](https://github.com/SoliraZ/cou
 - **The island on any edge** *(Windows)* — Settings → General → Position: Top, Bottom, Left or Right. At the bottom it sits next to the taskbar and opens upwards. On a side it stands up when closed, and opens into a column; the chat, the drop card and the new session card are narrower there. When the position changes, Mochi leaps across the screen to the new edge
 - **Hide after** — how long the compact island stays before it hides
 - **Updates come from the fork** — the update check and *All changes* read SoliraZ/coucou's releases, so an official release never replaces this build
-- **The open Coucou window no longer keeps a CPU core busy** (#792), and click-through is cleared when the cursor poll parks
-- **The nine new outfits** of the ready-made Mochis, and the translations follow the Mac's catalog again
+- **A lighter Coucou window** — the open window no longer keeps a CPU core busy (#792), and the island takes clicks again after the cursor poll pauses
+- **Nine new outfits** — the ready-made Mochis' outfits are in the wardrobe, and the translations follow the Mac's catalog again
 
 ## 0.9.1 — December 1, 2026
 

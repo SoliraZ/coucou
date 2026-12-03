@@ -117,6 +117,10 @@ pub fn headline(body: Option<&str>) -> Option<String> {
         if t.starts_with("## ") {
             break;
         }
+        // The fork's releases give each feature its own "### Title".
+        if let Some(title) = t.strip_prefix("### ") {
+            return Some(title.trim().to_string());
+        }
         let Some(item) = t.strip_prefix("- ").or_else(|| t.strip_prefix("* ")) else { continue };
         if let Some(rest) = item.strip_prefix("**") {
             if let Some(end) = rest.find("**") {
@@ -913,6 +917,10 @@ mod tests {
         assert_eq!(h("Intro\n\n## What's new\n\n- **WhatsApp in one click** *(macOS)* — more\n- second").as_deref(), Some("WhatsApp in one click"));
         assert_eq!(h("## What’s new\n* Plain *first* item\n").as_deref(), Some("Plain first item"));
         assert_eq!(h("## What's new\n\n## Install\n- **Not this**"), None);
+        assert_eq!(
+            h("<picture></picture>\n\n## What's new\n\n### The island on any edge\nText.\n\n**Also**\n\n- **Not this.** x").as_deref(),
+            Some("The island on any edge")
+        );
         assert_eq!(h("- **No section**"), None);
         assert_eq!(headline(None), None);
         let long = format!("## What's new\n- {}", "a".repeat(80));

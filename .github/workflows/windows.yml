@@ -119,13 +119,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $v = "${{ steps.pack.outputs.version }}"
-          $notes = @"
-          Coucou for Windows $v — Mochi at the top of your screen.
-
-          Download ``Coucou-Windows-$v.msi`` (Windows Installer) or ``Coucou-Windows-$v-setup.exe`` and run it. The installer is not
-          code-signed yet, so Windows SmartScreen shows a warning: click
-          **More info → Run anyway**.
-          "@
+          # The description comes from this version's CHANGELOG section, under its
+          # banner (.github/release-banners/, committed before the tag). The
+          # script fails if either is missing, so no release goes out without them.
+          python ../scripts/windows-release.py notes $v "${{ github.ref_name }}" > release-notes.md
+          if ($LASTEXITCODE -ne 0) { throw "No release notes for $v" }
           # --latest=false is not cosmetic: without it GitHub hands "Latest" to
           # whichever release was published last, and the site's Download for Mac
           # button points at /releases/latest. A Windows tag would silently send
@@ -134,7 +132,7 @@ jobs:
             "release/Coucou-Windows-$v-setup.exe" `
             "release/Coucou-Windows-$v.msi" `
             --title "Coucou for Windows $v" `
-            --notes $notes `
+            --notes-file release-notes.md `
             --latest=false
 
       - name: Update the rolling windows-latest release

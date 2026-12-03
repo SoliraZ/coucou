@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  MemoryError, parseReply, searchArgs, highlight, kindColor, kindName, usageItems, usageHasData, shortDate,
+  MemoryError, isMine, parseReply, searchArgs, highlight, kindColor, kindName, usageItems, usageHasData, shortDate,
   project, hit, nodeColor,
 } from "../src/core/memory.ts";
 
@@ -26,6 +26,13 @@ test("a lone error reply becomes an error, anything else is the answer", () => {
   assert.deepEqual(parseReply('{"error":"x","total":0}'), { error: "x", total: 0 });
   assert.throws(() => parseReply('{"error":"Index missing"}'), (e) => e instanceof MemoryError && e.message === "Index missing");
   assert.throws(() => parseReply("boom"), MemoryError);
+});
+
+test("the user's messages are brain's human ones, the rest are Claude's", () => {
+  assert.equal(isMine("human"), true);
+  assert.equal(isMine("user"), true);
+  assert.equal(isMine("claude"), false);
+  assert.equal(isMine("assistant"), false);
 });
 
 test("the query's words light up, any case, two letters or more", () => {

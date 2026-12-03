@@ -7,7 +7,7 @@ import { t, N_ } from "../../i18n/i18n";
 import { Bridge } from "../../core/bridge";
 import { FlowBridge } from "../../core/flow";
 import {
-  Memory, brain, brainIndex, searchArgs, highlight, kindColor, kindName, usageItems, usageHasData, shortDate, project, hit, nodeColor,
+  Memory, brain, brainIndex, isMine, searchArgs, highlight, kindColor, kindName, usageItems, usageHasData, shortDate, project, hit, nodeColor,
   type BrainStatus, type ConversationDetail, type Graph, type MemoryInfo, type NodePage, type Pattern, type PatternsResponse,
   type Projected, type SearchResponse, type SearchResult, type SkillResult, type SourceFilter, type Suggestions,
   type UsageItem, type UsageList, type UsagePeriod, type UsageReport,
@@ -252,9 +252,10 @@ export async function memorySearchPage(page: HTMLElement, ctx: HubContext) {
     const shown = d.messages.slice(0, 8);
     const msgs = h("div", { style: "display:flex;flex-direction:column" });
     for (const m of shown) {
-      msgs.append(h("div", { class: "hub-line" },
+      const mine = isMine(m.role);
+      msgs.append(h("div", { class: "hub-line solo" },
         h("div", {},
-          h("div", { class: "who", style: `color:${m.role === "user" ? CYAN : "#E07950"}`, text: m.role === "user" ? t("You") : "Claude" }),
+          h("div", { class: "who", style: `color:${mine ? CYAN : "#E07950"}`, text: mine ? t("You") : "Claude" }),
           h("div", { class: "said" }, marked(m.text.length > 1200 ? `${m.text.slice(0, 1200)}…` : m.text, query)),
         ),
       ));
@@ -782,7 +783,7 @@ export async function memorySourcesPage(page: HTMLElement, ctx: HubContext) {
   const idx = status?.rawIndex;
   page.append(glowCard(
     CYAN,
-    h("div", { style: "font:700 15px var(--font)", text: idx && idx.messages > 0 ? t("{0} messages indexed — level {1}", { 0: idx.messages, 1: status?.depth ?? "search" }) : t("No index") }),
+    h("div", { style: "font:700 15px var(--font)", text: idx && idx.messages > 0 ? t("{0} messages indexed — level {1}", { 0: idx.messages.toLocaleString(lang()), 1: status?.depth ?? "search" }) : t("No index") }),
     status?.pause ? h("div", { class: "hub-note", text: t("Paused: {0}", { 0: status.pause }) }) : "",
     h("div", {}, indexNow),
     indexNote,
@@ -802,7 +803,8 @@ export async function memorySourcesPage(page: HTMLElement, ctx: HubContext) {
     importButton.disabled = false;
   }, "", true);
   page.append(label(t("Sources")), card(
-    row("Claude Code", null, h("span", { class: "hub-memory-badge", style: "--badge:#34D399", text: t("Indexed automatically") })),
+    // Automatic only while the hourly task runs; else Index now does it.
+    row("Claude Code", null, info.schedule ? h("span", { class: "hub-memory-badge", style: "--badge:#34D399", text: t("Indexed automatically") }) : null),
     divider(),
     row("Claude.ai", t("The .zip from claude.ai › Settings › Privacy › Export data."), importButton),
     importNote,

@@ -218,6 +218,11 @@ export const Memory = {
 
 // ── Pure logic the pages share ────────────────────────────────────────────────
 
+/** A message the user wrote: brain names the roles "human" and "claude". */
+export function isMine(role: string): boolean {
+  return role === "human" || role === "user";
+}
+
 export type SourceFilter = "all" | "claude" | "code";
 
 /**

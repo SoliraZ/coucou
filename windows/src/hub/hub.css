@@ -1044,6 +1044,11 @@ button.hub-icon svg {
   padding: 6px 0;
 }
 
+/* A line with no time column: the Memory search's messages. */
+.hub-line.solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .hub-line .ts {
   color: var(--hub-muted);
   font-size: 12px;

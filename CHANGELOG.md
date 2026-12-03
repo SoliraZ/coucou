@@ -13,6 +13,14 @@ Comes out with Botan, the device, and the iPhone app's 3.0 on the App Store (Cou
 - **The relay** forwards a Live Activity to the app its token belongs to (Coucou or Botan), from an allowlist
 -->
 
+## Windows 0.6.101 (SoliraZ fork) — December 3, 2026
+
+Mochi now welcomes you the first time Coucou opens on Windows, as on the Mac.
+
+- **A first-launch welcome** *(Windows)* — Mochi wakes up in the island, asks your name and shows the agents found on your PC. Back (Ctrl+[) and Skip on every page; Settings → General → *See the onboarding again* replays it
+- **Agents plugged in, diff first** — picking an agent shows the exact lines added to its settings file and where the dated backup goes. Nothing is written before you click *Plug in*
+- **Try an approval, pick your pills** — answer a pretend request in the island, then pick up to four pills and paste their keys into the Windows Credential Manager
+
 ## Windows 0.6.100 (SoliraZ fork) — December 3, 2026
 
 The first Windows release of the [SoliraZ/coucou](https://github.com/SoliraZ/coucou) fork. Its versions add 100 to the official patch number (0.6.0 → 0.6.100), so the two never share a number.

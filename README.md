@@ -208,6 +208,7 @@ Windows and Linux are released together, under the `windows-v*` and `linux-v*` t
 
 | Windows & Linux | Date | Highlights |
 |---------|------|------------|
+| 0.6.101 · [Windows](https://github.com/SoliraZ/coucou/releases/tag/windows-v0.6.101) *(SoliraZ fork)* | Dec 3, 2026 | Mochi's first-launch welcome: your name, your agents plugged in diff first, a pretend approval, pills and keys |
 | 0.6.100 · [Windows](https://github.com/SoliraZ/coucou/releases/tag/windows-v0.6.100) *(SoliraZ fork)* | Dec 3, 2026 | The island on any edge (top, bottom, left, right) with Mochi's leap, Hide after, updates from the fork |
 | 0.6.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.6.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.6.0) | Nov 21, 2026 | Start a Claude Code session from the island or from your Android phone, drop a file on a session, approve Antigravity and OpenCode, Botan founders list |
 | 0.5.9 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.9) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.9) | Nov 3, 2026 | The island never disappears (Mochi or the time when closed), ✕ to fold it, dictation keeps your language, your own dictation key, silence while you speak |

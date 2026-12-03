@@ -2,6 +2,116 @@
   "about": "What's new, shown once in the island after Coucou updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.101",
+      "items": [
+        {
+          "icon": "sparkles",
+          "title": {
+            "en": "Mochi welcomes you",
+            "zh-Hans": "Mochi 欢迎你",
+            "hi": "Mochi आपका स्वागत करता है",
+            "es": "Mochi te da la bienvenida",
+            "ar": "Mochi يرحّب بك",
+            "fr": "Mochi t'accueille",
+            "bn": "Mochi আপনাকে স্বাগত জানায়",
+            "pt-BR": "Mochi te dá as boas-vindas",
+            "ru": "Mochi встречает тебя",
+            "id": "Mochi menyambutmu",
+            "de": "Mochi heißt dich willkommen",
+            "tr": "Mochi seni karşılıyor",
+            "ko": "Mochi가 반겨 줘요",
+            "ja": "Mochi がお出迎え"
+          },
+          "detail": {
+            "en": "On first launch, Mochi asks your name and finds your agents. Replay it in Settings → General.",
+            "zh-Hans": "首次启动时，Mochi 会问你的名字并找到你的代理。可在 设置 → 通用 中重看。",
+            "hi": "पहली बार खोलने पर Mochi आपका नाम पूछता है और आपके एजेंट ढूँढता है। दोबारा: सेटिंग्स → सामान्य।",
+            "es": "Al primer inicio, Mochi pregunta tu nombre y encuentra tus agentes. Repítelo en Ajustes → General.",
+            "ar": "عند أول تشغيل، يسألك Mochi عن اسمك ويجد وكلاءك. أعد مشاهدته من الإعدادات → عام.",
+            "fr": "Au premier lancement, Mochi demande ton prénom et trouve tes agents. À revoir dans Réglages → Général.",
+            "bn": "প্রথমবার খুললে Mochi আপনার নাম জিজ্ঞেস করে আর এজেন্ট খুঁজে নেয়। আবার দেখুন: সেটিংস → সাধারণ।",
+            "pt-BR": "Na primeira abertura, Mochi pergunta seu nome e acha seus agentes. Reveja em Ajustes → Geral.",
+            "ru": "При первом запуске Mochi спросит имя и найдёт твоих агентов. Повторить: Настройки → Основные.",
+            "id": "Saat pertama dibuka, Mochi menanyakan namamu dan menemukan agenmu. Ulangi di Pengaturan → Umum.",
+            "de": "Beim ersten Start fragt Mochi deinen Namen und findet deine Agents. Erneut: Einstellungen → Allgemein.",
+            "tr": "İlk açılışta Mochi adını sorar ve ajanlarını bulur. Tekrar izlemek için: Ayarlar → Genel.",
+            "ko": "처음 실행하면 Mochi가 이름을 묻고 에이전트를 찾아요. 설정 → 일반에서 다시 볼 수 있어요.",
+            "ja": "初回起動で Mochi が名前を聞き、エージェントを見つけます。設定 → 一般 からもう一度見られます。"
+          }
+        },
+        {
+          "icon": "shield",
+          "title": {
+            "en": "Agents plugged in, diff first",
+            "zh-Hans": "接入代理，先看 diff",
+            "hi": "एजेंट जुड़े, पहले diff",
+            "es": "Agentes conectados, diff primero",
+            "ar": "ربط الوكلاء، والفرق أولًا",
+            "fr": "Les agents branchés, diff d'abord",
+            "bn": "এজেন্ট যুক্ত, আগে diff",
+            "pt-BR": "Agentes conectados, diff primeiro",
+            "ru": "Агенты подключены, сначала diff",
+            "id": "Agen terhubung, diff dulu",
+            "de": "Agents verbunden, erst der Diff",
+            "tr": "Ajanlar bağlı, önce diff",
+            "ko": "에이전트 연결, diff 먼저",
+            "ja": "エージェント接続は diff から"
+          },
+          "detail": {
+            "en": "Coucou shows the exact lines and backs the file up before it writes anything.",
+            "zh-Hans": "Coucou 会先显示确切的改动并备份文件，然后才写入。",
+            "hi": "Coucou कुछ भी लिखने से पहले सटीक पंक्तियाँ दिखाता है और फ़ाइल का बैकअप लेता है।",
+            "es": "Coucou muestra las líneas exactas y copia el archivo antes de escribir nada.",
+            "ar": "يعرض Coucou الأسطر بالضبط ويحفظ نسخة من الملف قبل أن يكتب أي شيء.",
+            "fr": "Coucou montre les lignes exactes et sauvegarde le fichier avant d'écrire quoi que ce soit.",
+            "bn": "কিছু লেখার আগে Coucou ঠিক কোন লাইন যোগ হবে দেখায় আর ফাইলের ব্যাকআপ রাখে।",
+            "pt-BR": "O Coucou mostra as linhas exatas e faz backup do arquivo antes de escrever algo.",
+            "ru": "Coucou показывает точные строки и сохраняет копию файла, прежде чем что-то записать.",
+            "id": "Coucou menunjukkan baris persisnya dan mencadangkan file sebelum menulis apa pun.",
+            "de": "Coucou zeigt die genauen Zeilen und sichert die Datei, bevor es etwas schreibt.",
+            "tr": "Coucou bir şey yazmadan önce tam satırları gösterir ve dosyayı yedekler.",
+            "ko": "Coucou는 무엇이든 쓰기 전에 정확한 줄을 보여 주고 파일을 백업해요.",
+            "ja": "Coucou は書き込む前に、追加する行をそのまま見せてファイルをバックアップします。"
+          }
+        },
+        {
+          "icon": "puzzle",
+          "title": {
+            "en": "Pills and keys in one go",
+            "zh-Hans": "胶囊和密钥一次搞定",
+            "hi": "पिल और कुंजियाँ एक साथ",
+            "es": "Píldoras y claves de una vez",
+            "ar": "الحبوب والمفاتيح دفعة واحدة",
+            "fr": "Pilules et clés d'un coup",
+            "bn": "পিল আর কী একসাথে",
+            "pt-BR": "Pílulas e chaves de uma vez",
+            "ru": "Пилюли и ключи за раз",
+            "id": "Pil dan kunci sekaligus",
+            "de": "Pillen und Schlüssel in einem Zug",
+            "tr": "Haplar ve anahtarlar tek seferde",
+            "ko": "필과 키를 한 번에",
+            "ja": "ピルとキーをまとめて"
+          },
+          "detail": {
+            "en": "Pick up to four pills and paste their keys into the Windows Credential Manager.",
+            "zh-Hans": "最多选四个胶囊，把它们的密钥粘贴到 Windows Credential Manager。",
+            "hi": "चार तक पिल चुनें और उनकी कुंजियाँ Windows Credential Manager में चिपकाएँ।",
+            "es": "Elige hasta cuatro píldoras y pega sus claves en el Windows Credential Manager.",
+            "ar": "اختر حتى أربع حبوب والصق مفاتيحها في Windows Credential Manager.",
+            "fr": "Choisis jusqu'à quatre pilules et colle leurs clés dans le Windows Credential Manager.",
+            "bn": "চারটি পর্যন্ত পিল বেছে নিন আর তাদের কী Windows Credential Manager-এ পেস্ট করুন।",
+            "pt-BR": "Escolha até quatro pílulas e cole as chaves no Windows Credential Manager.",
+            "ru": "Выбери до четырёх пилюль и вставь их ключи в Windows Credential Manager.",
+            "id": "Pilih hingga empat pil dan tempel kuncinya di Windows Credential Manager.",
+            "de": "Wähle bis zu vier Pillen und füge ihre Schlüssel in Windows Credential Manager ein.",
+            "tr": "En fazla dört hap seç ve anahtarlarını Windows Credential Manager içine yapıştır.",
+            "ko": "필을 네 개까지 고르고 키를 Windows Credential Manager에 붙여 넣으세요.",
+            "ja": "ピルを4つまで選び、キーを Windows Credential Manager に貼り付けます。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.100",
       "items": [
         {

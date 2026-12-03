@@ -2,6 +2,116 @@
   "about": "What's new, shown once in the island after Coucou updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.100",
+      "items": [
+        {
+          "icon": "sparkles",
+          "title": {
+            "en": "The island on any edge",
+            "zh-Hans": "岛可以放在屏幕任意一边",
+            "hi": "आइलैंड अब स्क्रीन के किसी भी किनारे पर",
+            "es": "La isla en cualquier borde",
+            "ar": "الجزيرة على أي حافة",
+            "fr": "L'île sur n'importe quel bord",
+            "bn": "আইল্যান্ড এখন যেকোনো প্রান্তে",
+            "pt-BR": "A ilha em qualquer borda",
+            "ru": "Остров у любого края",
+            "id": "Pulau di tepi mana pun",
+            "de": "Die Insel an jedem Rand",
+            "tr": "Ada artık her kenarda",
+            "ko": "아일랜드를 화면 어느 가장자리에나",
+            "ja": "アイランドを画面のどの端にも"
+          },
+          "detail": {
+            "en": "Top, bottom, left or right: Settings → General → Position. Mochi leaps to the new edge.",
+            "zh-Hans": "顶部、底部、左侧或右侧：设置 → 通用 → 位置。Mochi 会跳到新的一边。",
+            "hi": "ऊपर, नीचे, बाएँ या दाएँ: सेटिंग्स → सामान्य → स्थिति। Mochi नए किनारे पर कूद जाता है।",
+            "es": "Arriba, abajo, izquierda o derecha: Ajustes → General → Posición. Mochi salta al nuevo borde.",
+            "ar": "أعلى أو أسفل أو يسار أو يمين: الإعدادات ← عام ← الموضع. يقفز Mochi إلى الحافة الجديدة.",
+            "fr": "En haut, en bas, à gauche ou à droite : Réglages → Général → Position. Mochi saute jusqu'au bord.",
+            "bn": "উপরে, নিচে, বাঁয়ে বা ডানে: সেটিংস → সাধারণ → অবস্থান। Mochi নতুন প্রান্তে লাফিয়ে যায়।",
+            "pt-BR": "Em cima, embaixo, à esquerda ou à direita: Ajustes → Geral → Posição. Mochi pula até lá.",
+            "ru": "Сверху, снизу, слева или справа: Настройки → Общие → Положение. Mochi прыгает к краю.",
+            "id": "Atas, bawah, kiri atau kanan: Pengaturan → Umum → Posisi. Mochi melompat ke tepi baru.",
+            "de": "Oben, unten, links oder rechts: Einstellungen → Allgemein → Position. Mochi springt hin.",
+            "tr": "Üst, alt, sol veya sağ: Ayarlar → Genel → Konum. Mochi yeni kenara zıplar.",
+            "ko": "위, 아래, 왼쪽, 오른쪽: 설정 → 일반 → 위치. Mochi가 새 가장자리로 뛰어가요.",
+            "ja": "上、下、左、右：設定 → 一般 → 位置。Mochi が新しい端へジャンプします。"
+          }
+        },
+        {
+          "icon": "clock",
+          "title": {
+            "en": "Hide after",
+            "zh-Hans": "隐藏延迟",
+            "hi": "इतनी देर बाद छिपाएँ",
+            "es": "Ocultar tras",
+            "ar": "الإخفاء بعد",
+            "fr": "Masquer après",
+            "bn": "এতক্ষণ পরে লুকান",
+            "pt-BR": "Ocultar após",
+            "ru": "Скрывать через",
+            "id": "Sembunyikan setelah",
+            "de": "Ausblenden nach",
+            "tr": "Şu süre sonra gizle",
+            "ko": "숨기기까지",
+            "ja": "非表示までの時間"
+          },
+          "detail": {
+            "en": "Choose how long the compact island stays before it hides.",
+            "zh-Hans": "选择紧凑岛在隐藏前停留多久。",
+            "hi": "चुनें कि छोटा आइलैंड छिपने से पहले कितनी देर रहे।",
+            "es": "Elige cuánto tiempo se queda la isla compacta antes de ocultarse.",
+            "ar": "اختر المدة التي تبقى فيها الجزيرة المصغّرة قبل أن تختفي.",
+            "fr": "Choisis combien de temps l'île compacte reste avant de se masquer.",
+            "bn": "ছোট আইল্যান্ড লুকানোর আগে কতক্ষণ থাকবে তা বেছে নিন।",
+            "pt-BR": "Escolha quanto tempo a ilha compacta fica antes de se ocultar.",
+            "ru": "Выберите, сколько компактный остров остаётся на экране, прежде чем скрыться.",
+            "id": "Pilih berapa lama pulau ringkas tetap tampil sebelum bersembunyi.",
+            "de": "Lege fest, wie lange die kompakte Insel bleibt, bevor sie verschwindet.",
+            "tr": "Kompakt adanın gizlenmeden önce ne kadar kalacağını seç.",
+            "ko": "작은 아일랜드가 숨기 전까지 얼마나 머물지 정하세요.",
+            "ja": "コンパクトなアイランドが隠れるまでの時間を選べます。"
+          }
+        },
+        {
+          "icon": "update",
+          "title": {
+            "en": "Updates from this fork",
+            "zh-Hans": "从此分支获取更新",
+            "hi": "अपडेट इसी फ़ोर्क से",
+            "es": "Actualizaciones desde este fork",
+            "ar": "التحديثات من هذا الفرع",
+            "fr": "Mises à jour depuis ce fork",
+            "bn": "আপডেট এই ফর্ক থেকে",
+            "pt-BR": "Atualizações deste fork",
+            "ru": "Обновления из этого форка",
+            "id": "Pembaruan dari fork ini",
+            "de": "Updates aus diesem Fork",
+            "tr": "Güncellemeler bu fork'tan",
+            "ko": "이 포크에서 업데이트",
+            "ja": "このフォークから更新"
+          },
+          "detail": {
+            "en": "Coucou now updates from SoliraZ/coucou's releases, never from the official ones.",
+            "zh-Hans": "Coucou 现在从 SoliraZ/coucou 的版本更新，不再使用官方版本。",
+            "hi": "Coucou अब SoliraZ/coucou की रिलीज़ से अपडेट होता है, आधिकारिक से नहीं।",
+            "es": "Coucou se actualiza desde las versiones de SoliraZ/coucou, nunca desde las oficiales.",
+            "ar": "يتحدّث Coucou الآن من إصدارات SoliraZ/coucou، وليس من الإصدارات الرسمية.",
+            "fr": "Coucou se met à jour depuis les releases de SoliraZ/coucou, jamais les officielles.",
+            "bn": "Coucou এখন SoliraZ/coucou-র রিলিজ থেকে আপডেট হয়, অফিশিয়াল থেকে নয়।",
+            "pt-BR": "O Coucou agora se atualiza pelas versões do SoliraZ/coucou, nunca pelas oficiais.",
+            "ru": "Coucou обновляется из релизов SoliraZ/coucou, а не из официальных.",
+            "id": "Coucou kini diperbarui dari rilis SoliraZ/coucou, bukan dari rilis resmi.",
+            "de": "Coucou aktualisiert sich aus den Releases von SoliraZ/coucou, nie aus den offiziellen.",
+            "tr": "Coucou artık resmi sürümlerden değil, SoliraZ/coucou sürümlerinden güncellenir.",
+            "ko": "Coucou는 이제 공식 릴리스가 아닌 SoliraZ/coucou 릴리스로 업데이트돼요.",
+            "ja": "Coucou は公式版ではなく SoliraZ/coucou のリリースから更新されます。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.0",
       "items": [
         {

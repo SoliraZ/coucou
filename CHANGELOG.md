@@ -13,6 +13,16 @@ Comes out with Botan, the device, and the iPhone app's 3.0 on the App Store (Cou
 - **The relay** forwards a Live Activity to the app its token belongs to (Coucou or Botan), from an allowlist
 -->
 
+## Windows 0.6.100 (SoliraZ fork) — December 3, 2026
+
+The first Windows release of the [SoliraZ/coucou](https://github.com/SoliraZ/coucou) fork. Its versions add 100 to the official patch number (0.6.0 → 0.6.100), so the two never share a number.
+
+- **The island on any edge** *(Windows)* — Settings → General → Position: Top, Bottom, Left or Right. At the bottom it sits next to the taskbar and opens upwards. On a side it stands up when closed, and opens into a column; the chat, the drop card and the new session card are narrower there. When the position changes, Mochi leaps across the screen to the new edge
+- **Hide after** — how long the compact island stays before it hides
+- **Updates come from the fork** — the update check and *All changes* read SoliraZ/coucou's releases, so an official release never replaces this build
+- **The open Coucou window no longer keeps a CPU core busy** (#792), and click-through is cleared when the cursor poll parks
+- **The nine new outfits** of the ready-made Mochis, and the translations follow the Mac's catalog again
+
 ## 0.9.1 — December 1, 2026
 
 - **Every ready-made Mochi in the Cloud** *(GitHub build)* — Coucou Cloud no longer runs only PR Reviewer. **Issue Triage** answers each new issue, **Night Shift** takes the oldest issue labelled `mochi` at night, **CI Fixer** looks into a failed run on your main branch, **Deps & Security** and **Ship Log** run on their day, **Release Prep** runs when you click Run, and **Prod Watch** checks your sites every 15 minutes, with no AI. Schedules follow your time zone. What a Mochi made waits for your click as before: a review, a reply on the issue, or a draft PR the Cloud opens from the files it changed, on a branch of its own, never on your main branch. The sandbox only ever reads your code. Only the **Memory Gardener** stays on your Mac: it works from your memory, which never leaves it. Mochis → Cloud: move a Mochi there with its switch

@@ -7,7 +7,7 @@ import { t, N_ } from "../../i18n/i18n";
 import { Bridge } from "../../core/bridge";
 import { FlowBridge } from "../../core/flow";
 import {
-  Memory, brain, searchArgs, highlight, kindColor, kindName, usageItems, usageHasData, shortDate, project, hit, nodeColor,
+  Memory, brain, brainIndex, searchArgs, highlight, kindColor, kindName, usageItems, usageHasData, shortDate, project, hit, nodeColor,
   type BrainStatus, type ConversationDetail, type Graph, type MemoryInfo, type NodePage, type Pattern, type PatternsResponse,
   type Projected, type SearchResponse, type SearchResult, type SkillResult, type SourceFilter, type Suggestions,
   type UsageItem, type UsageList, type UsagePeriod, type UsageReport,
@@ -65,7 +65,7 @@ async function readiness(ctx: HubContext, page: PageId): Promise<HTMLElement | n
     run.disabled = true;
     run.textContent = t("Indexing…");
     try {
-      await brain(["index", "--json"]);
+      await brainIndex();
       ctx.navigate(page);
     } catch (err) {
       run.disabled = false;
@@ -771,7 +771,7 @@ export async function memorySourcesPage(page: HTMLElement, ctx: HubContext) {
     indexNow.textContent = t("Indexing…");
     clear(indexNote);
     try {
-      await brain(["index", "--json"]);
+      await brainIndex();
       redraw();
     } catch (err) {
       indexNow.disabled = false;

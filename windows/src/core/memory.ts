@@ -194,6 +194,11 @@ export function parseReply<T>(out: string): T {
   return parsed as T;
 }
 
+/** `brain index`: it writes progress for people, not JSON. Resolves once it is done. */
+export async function brainIndex(): Promise<void> {
+  await call<string>("memory_run", { args: ["index"] });
+}
+
 /** `brain <args>`, parsed. */
 export async function brain<T>(args: string[]): Promise<T> {
   return parseReply<T>(await call<string>("memory_run", { args }));

@@ -2,6 +2,151 @@
   "about": "What's new, shown once in the island after Coucou updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.8.103",
+      "items": [
+        {
+          "icon": "paint",
+          "title": {
+            "en": "The Coucou window, like on the Mac",
+            "zh-Hans": "Coucou 窗口，和 Mac 上一样",
+            "hi": "Coucou विंडो, Mac जैसी",
+            "es": "La ventana de Coucou, como en el Mac",
+            "ar": "نافذة Coucou، كما على Mac",
+            "fr": "La fenêtre Coucou, comme sur Mac",
+            "bn": "Coucou উইন্ডো, Mac-এর মতো",
+            "pt-BR": "A janela do Coucou, como no Mac",
+            "ru": "Окно Coucou, как на Mac",
+            "id": "Jendela Coucou, seperti di Mac",
+            "de": "Das Coucou-Fenster wie auf dem Mac",
+            "tr": "Mac'teki gibi Coucou penceresi",
+            "ko": "Mac과 같은 Coucou 창",
+            "ja": "Mac と同じ Coucou ウィンドウ"
+          },
+          "detail": {
+            "en": "Flow, the Mochis and Memory in the sidebar; every setting behind Settings, and the plans up top.",
+            "zh-Hans": "侧边栏里有 Flow、Mochi 和记忆；所有设置都在“设置”里，方案在顶部。",
+            "hi": "साइडबार में Flow, Mochi और मेमोरी; हर सेटिंग Settings में, और प्लान ऊपर।",
+            "es": "Flow, los Mochis y la Memoria en la barra lateral; los ajustes en Ajustes y los planes arriba.",
+            "ar": "Flow والـ Mochi والذاكرة في الشريط الجانبي؛ كل الإعدادات في الإعدادات، والخطط في الأعلى.",
+            "fr": "Flow, les Mochis et la Mémoire dans la barre latérale ; tous les réglages dans Réglages, les offres en haut.",
+            "bn": "সাইডবারে Flow, Mochi আর মেমোরি; সব সেটিং Settings-এ, আর প্ল্যান উপরে।",
+            "pt-BR": "Flow, os Mochis e a Memória na barra lateral; os ajustes em Ajustes e os planos no topo.",
+            "ru": "Flow, Mochi и Память в боковой панели; все настройки в «Настройках», тарифы наверху.",
+            "id": "Flow, para Mochi, dan Memori di bilah samping; semua pengaturan di Pengaturan, paket di atas.",
+            "de": "Flow, die Mochis und das Gedächtnis in der Seitenleiste; alle Einstellungen unter Einstellungen.",
+            "tr": "Kenar çubuğunda Flow, Mochi'ler ve Hafıza; tüm ayarlar Ayarlar'da, planlar en üstte.",
+            "ko": "사이드바에 Flow, Mochi, 메모리. 모든 설정은 설정 안에, 플랜은 맨 위에.",
+            "ja": "サイドバーに Flow、Mochi、メモリ。設定はすべて「設定」に、プランは上に。"
+          }
+        },
+        {
+          "icon": "sparkles",
+          "title": {
+            "en": "Memory",
+            "zh-Hans": "记忆",
+            "hi": "मेमोरी",
+            "es": "Memoria",
+            "ar": "الذاكرة",
+            "fr": "La Mémoire",
+            "bn": "মেমোরি",
+            "pt-BR": "Memória",
+            "ru": "Память",
+            "id": "Memori",
+            "de": "Gedächtnis",
+            "tr": "Hafıza",
+            "ko": "메모리",
+            "ja": "メモリ"
+          },
+          "detail": {
+            "en": "Search all you did with Claude, Codex, Gemini, ChatGPT and the others. It stays on your PC.",
+            "zh-Hans": "搜索你与 Claude、Codex、Gemini、ChatGPT 等做过的一切。它留在你的电脑上。",
+            "hi": "Claude, Codex, Gemini, ChatGPT और बाकी के साथ किया सब खोजो। यह तुम्हारे PC पर रहता है।",
+            "es": "Busca todo lo que hiciste con Claude, Codex, Gemini, ChatGPT y los demás. Se queda en tu PC.",
+            "ar": "ابحث في كل ما فعلته مع Claude وCodex وGemini وChatGPT وغيرها. يبقى على الكمبيوتر.",
+            "fr": "Cherche tout ce que tu as fait avec Claude, Codex, Gemini, ChatGPT et les autres. Ça reste sur ton PC.",
+            "bn": "Claude, Codex, Gemini, ChatGPT আর অন্যদের সাথে যা করেছ সব খোঁজো। সব তোমার PC-তে থাকে।",
+            "pt-BR": "Pesquise tudo o que fez com Claude, Codex, Gemini, ChatGPT e os outros. Fica no seu PC.",
+            "ru": "Ищи всё, что делал с Claude, Codex, Gemini, ChatGPT и другими. Всё остаётся на твоём ПК.",
+            "id": "Cari semua yang kamu lakukan dengan Claude, Codex, Gemini, ChatGPT, dan lainnya. Tetap di PC-mu.",
+            "de": "Durchsuche alles, was du mit Claude, Codex, Gemini, ChatGPT & Co. gemacht hast. Bleibt auf dem PC.",
+            "tr": "Claude, Codex, Gemini, ChatGPT ve diğerleriyle yaptığın her şeyi ara. PC'nde kalır.",
+            "ko": "Claude, Codex, Gemini, ChatGPT 등과 한 모든 일을 검색해요. PC에만 남아요.",
+            "ja": "Claude、Codex、Gemini、ChatGPT などでやったことをすべて検索。PC の中だけに残ります。"
+          }
+        },
+        {
+          "icon": "bolt",
+          "title": {
+            "en": "The Mochis",
+            "zh-Hans": "Mochi 们",
+            "hi": "Mochi",
+            "es": "Los Mochis",
+            "ar": "الـ Mochi",
+            "fr": "Les Mochis",
+            "bn": "Mochi-রা",
+            "pt-BR": "Os Mochis",
+            "ru": "Mochi",
+            "id": "Para Mochi",
+            "de": "Die Mochis",
+            "tr": "Mochi'ler",
+            "ko": "Mochi",
+            "ja": "Mochi たち"
+          },
+          "detail": {
+            "en": "Small agents that wake up on their own and report to you. Nothing is posted without your click.",
+            "zh-Hans": "会自己醒来并向你汇报的小代理。没有你的点击，什么都不会发布。",
+            "hi": "छोटे एजेंट जो खुद जागते हैं और तुम्हें बताते हैं। तुम्हारे क्लिक के बिना कुछ पोस्ट नहीं होता।",
+            "es": "Pequeños agentes que despiertan solos y te informan. Nada se publica sin tu clic.",
+            "ar": "وكلاء صغار يستيقظون من تلقاء أنفسهم ويخبرونك. لا يُنشر شيء دون نقرتك.",
+            "fr": "De petits agents qui se réveillent seuls et te font leur rapport. Rien n'est publié sans ton clic.",
+            "bn": "ছোট এজেন্ট যারা নিজে জেগে ওঠে আর তোমাকে জানায়। তোমার ক্লিক ছাড়া কিছুই পোস্ট হয় না।",
+            "pt-BR": "Pequenos agentes que acordam sozinhos e te avisam. Nada é publicado sem o seu clique.",
+            "ru": "Маленькие агенты сами просыпаются и отчитываются. Без твоего клика ничего не публикуется.",
+            "id": "Agen kecil yang bangun sendiri dan melapor padamu. Tak ada yang diposting tanpa klikmu.",
+            "de": "Kleine Agenten, die von selbst aufwachen und dir berichten. Ohne deinen Klick wird nichts gepostet.",
+            "tr": "Kendi kendine uyanıp sana rapor veren küçük ajanlar. Tıklaman olmadan hiçbir şey paylaşılmaz.",
+            "ko": "스스로 깨어나 보고하는 작은 에이전트. 클릭 없이는 아무것도 올리지 않아요.",
+            "ja": "自分で起きて報告する小さなエージェント。クリックなしに何も投稿しません。"
+          }
+        },
+        {
+          "icon": "heart",
+          "title": {
+            "en": "Mochi's room",
+            "zh-Hans": "Mochi 的房间",
+            "hi": "Mochi का कमरा",
+            "es": "La habitación de Mochi",
+            "ar": "غرفة Mochi",
+            "fr": "La chambre de Mochi",
+            "bn": "Mochi-র ঘর",
+            "pt-BR": "O quarto do Mochi",
+            "ru": "Комната Mochi",
+            "id": "Kamar Mochi",
+            "de": "Mochis Zimmer",
+            "tr": "Mochi'nin odası",
+            "ko": "Mochi의 방",
+            "ja": "Mochiの部屋"
+          },
+          "detail": {
+            "en": "He naps, codes, and runs to the door when an agent asks. Your CI weather is in the window.",
+            "zh-Hans": "它会睡觉、写代码，代理提问时跑到门口。窗外是你的 CI 天气。",
+            "hi": "वह सोता है, कोड करता है, और एजेंट के पूछने पर दरवाज़े तक दौड़ता है। खिड़की में CI का मौसम।",
+            "es": "Duerme, programa y corre a la puerta cuando un agente pregunta. El clima de tu CI, en la ventana.",
+            "ar": "ينام ويبرمج ويركض إلى الباب حين يسأل وكيل. طقس CI في النافذة.",
+            "fr": "Il fait la sieste, code, et court à la porte quand un agent demande. Ta météo CI est à la fenêtre.",
+            "bn": "সে ঘুমায়, কোড করে, এজেন্ট কিছু চাইলে দরজায় দৌড়ায়। জানালায় আপনার CI-এর আবহাওয়া।",
+            "pt-BR": "Ele cochila, programa e corre até a porta quando um agente pergunta. O clima do CI na janela.",
+            "ru": "Он спит, кодит и бежит к двери, когда агент спрашивает. Погода твоего CI — за окном.",
+            "id": "Ia tidur, ngoding, dan lari ke pintu saat agen bertanya. Cuaca CI-mu ada di jendela.",
+            "de": "Er schläft, codet und rennt zur Tür, wenn ein Agent fragt. Dein CI-Wetter im Fenster.",
+            "tr": "Uyur, kod yazar, bir ajan sorunca kapıya koşar. CI havan pencerede.",
+            "ko": "낮잠 자고 코딩하다가 에이전트가 물으면 문으로 달려가요. 창밖은 CI 날씨.",
+            "ja": "昼寝してコードを書き、エージェントが聞くとドアへ。窓にはCIの天気。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.8.3",
       "items": [
         {

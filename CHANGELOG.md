@@ -54,6 +54,16 @@ Fixes:
 - **An island opened by an alert folds again** after the auto-close delay (#1253 by @tatsuki26)
 - **Coucou finds brain when Node comes from nvm** with a short default alias such as `22` (#1254 by @nicolas-de-letter)
 
+## Windows 0.8.103 (SoliraZ fork) — December 11, 2026
+
+The fork catches up with the official Windows 0.7.0 to 0.8.3 and keeps its own: the island on any edge, Mochi's first-launch welcome and updates from the fork.
+
+- **The Coucou window, like on the Mac** — Flow, Mail, the Mochis and Memory in the sidebar, every setting behind Settings, the plans up top
+- **Memory** — search what you did with Claude Code, claude.ai, Codex, Gemini CLI, Qwen Code and ChatGPT or DeepSeek exports; the Graph as a galaxy, Patterns, Usage, Copies and the reading depth. brain installs on a click and everything stays on your PC. It replaces the fork's own Memory
+- **The Mochis** — small agents to hire (PR Reviewer, Night Shift, CI Fixer…). What they do waits in Results, and nothing is posted without your click
+- **Mochi's room and the Wardrobe** — Mochi naps, codes and runs to the door when an agent asks; 26 skins, nine new outfits and your own skins
+- **And more from 0.7.0 to 0.8.3** — your memory plugged into Claude Code, Codex, Cursor, Gemini and others, diff first; Settings › Phone like the Mac's; the Yandex Music pill; a pill click can open the agent's window
+
 ## Windows and Linux 0.8.3 — December 10, 2026
 
 - **Memory › Graph no longer stays black** — the black hole is traced at 320 pixels at most and every third frame, a slow graphics card halves it, a software renderer or a lost GPU context gets the plain shadow, and anything that breaks the drawing is said over the galaxy instead of leaving it black

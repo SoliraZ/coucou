@@ -226,6 +226,7 @@ Windows and Linux are released together, under the `windows-v*` and `linux-v*` t
 
 | Windows & Linux | Date | Highlights |
 |---------|------|------------|
+| 0.8.103 · [Windows](https://github.com/SoliraZ/coucou/releases/tag/windows-v0.8.103) *(SoliraZ fork)* | Dec 11, 2026 | Catches up with the official 0.7.0 to 0.8.3: the Mac's window, Memory, the Mochis, Mochi's room and the Wardrobe, keeping the island on any edge and the first-launch welcome |
 | 0.8.3 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.3) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.3) | Dec 10, 2026 | The Graph shows on every graphics card, Memory's reading depth, Connect for Claude Code fixed |
 | 0.8.2 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.2) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.2) | Dec 10, 2026 | Settings › Phone laid out like the Mac's |
 | 0.8.1 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.1) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.1) | Dec 10, 2026 | Memory › Graph, your memory as a galaxy, and Memory › Copies, what you copy kept at hand |

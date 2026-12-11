@@ -368,6 +368,8 @@ struct SettingsView: View {
                     .help("Hovering the island opens it; it folds again shortly after the pointer leaves. Click inside to keep it open.")
                 Toggle(String(localized: "alerts.all-pills"), isOn: $state.alertsFromAllPills)
                     .help(String(localized: "alerts.all-pills.help"))
+                Toggle("Clicking an agent opens its window", isOn: $state.clickOpensWindow)
+                    .help("A click on a session's pill brings its terminal or editor forward, as Open terminal does.")
                 HStack(spacing: 8) {
                     Text("Close after")
                     TextField("60", value: $state.autoCloseInterval, format: .number)
@@ -631,7 +633,7 @@ struct SettingsView: View {
                     .foregroundColor(state.activeIntegrations.count >= 4 ? .orange : .secondary)
 
                 Picker(String(localized: "settings.main-pill"), selection: $state.mainPillId) {
-                    ForEach(PillCatalog.available.filter { $0.category == .workspace && !$0.comingSoon }, id: \.id) { def in
+                    ForEach(PillCatalog.available.filter { $0.canBeMain }, id: \.id) { def in
                         Text(def.name).tag(def.id)
                     }
                 }
@@ -2492,6 +2494,7 @@ struct SettingsView: View {
             if def.id == "agent_opencode"      && !HookServer.openCodePluginInstalled()  { return String(localized: "Plugin not installed") }
             if def.id == "agent_amp"           && !HookServer.ampPluginInstalled()       { return String(localized: "Plugin not installed") }
             if def.id == SpotifyController.pillId && !SpotifyController.shared.isInstalled { return String(localized: "Not installed") }
+            if def.id == YandexMusicController.pillId && !YandexMusicController.shared.isInstalled { return String(localized: "Not installed") }
             #endif
             if def.category == .ai {
                 if let provider = ChatProvider(pillID: def.id), provider.isLocal {

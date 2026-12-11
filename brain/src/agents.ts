@@ -11,6 +11,7 @@
  * issues, PRs or failed CI runs remembers what it has seen in .state/mochis/<id>/seen.json; the
  * first look only records what is already there, so turning a Mochi on doesn't triage the backlog.
  */
+import { claudeCommand, claudeError, envelopeFailed } from "./claude-cli.js";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -53,7 +54,9 @@ export interface WorkItem {
 export type Proposal =
   | { type: "pr"; branch: string; base: string; title: string; body: string }
   | { type: "review"; pr: number; body: string }
-  | { type: "issue-comment"; issue: number; body: string };
+  | { type: "issue-comment"; issue: number; body: string }
+  /** PR Triage: close these pull requests, each with its own comment (duplicates, out of scope) */
+  | { type: "close"; prs: { number: number; title: string; comment: string }[]; body: string };
 
 export interface ProposalState {
   state: "waiting" | "applied" | "discarded" | "failed"; url?: string; error?: string; at?: string;
@@ -114,12 +117,12 @@ export function checkRepo(repo: string, fr: boolean, sh: Sh = realSh): string | 
 }
 
 /** gh on the repository of [repo], or a GitHubError with what gh said. */
-function gh(sh: Sh, repo: string, args: string[], opts: { input?: string; timeout?: number } = {}): ShResult {
+export function gh(sh: Sh, repo: string, args: string[], opts: { input?: string; timeout?: number } = {}): ShResult {
   const slug = githubRepo(sh, repo);
   return sh("gh", slug ? [...args, "-R", slug] : args, { cwd: repo, input: opts.input, timeout: opts.timeout ?? 60_000 });
 }
 
-function ghJson<T>(sh: Sh, repo: string, args: string[]): T {
+export function ghJson<T>(sh: Sh, repo: string, args: string[]): T {
   const r = gh(sh, repo, args);
   if (!ok(r)) throw new GitHubError(`GitHub : ${(r.stderr || r.stdout).trim().split("\n")[0]!.slice(0, 240) || "gh a échoué"}`);
   try { return JSON.parse(r.stdout) as T; } catch { throw new GitHubError("GitHub : réponse illisible de gh"); }
@@ -334,7 +337,8 @@ export function runInRepo(input: RepoRunInput): RepoRunOutput {
   let usage: RunUsage | undefined;
   try {
     const ask = (prompt: string, resume?: string, maxTurns = turnLimit(input.tools)) => {
-      const r = sh("claude", [
+      const claude = claudeCommand(input.env ?? process.env);
+      const r = sh(claude.cmd, [...claude.args,
         "--print", "--output-format", "json", "--model", input.model,
         ...(resume ? ["--resume", resume] : []),
         "--max-turns", String(maxTurns),
@@ -345,7 +349,7 @@ export function runInRepo(input: RepoRunInput): RepoRunOutput {
       try { j = JSON.parse(r.stdout); } catch { /* below */ }
       // Out of turns is not a failure: the session is kept, and the report is asked for once more.
       const outOfTurns = j?.subtype === "error_max_turns";
-      if (r.status !== 0 && !outOfTurns) throw new Error(`claude a échoué (${r.status}) : ${(r.stderr || r.stdout).slice(0, 300)}`);
+      if ((r.status !== 0 || envelopeFailed(j)) && !outOfTurns) throw claudeError(r.status, r.stdout, r.stderr, (input.config.language ?? "fr").toLowerCase().startsWith("fr"));
       if (!j) return { text: r.stdout.trim(), session: undefined };
       usage = addUsage(usage, usageOf(j));
       return { text: outOfTurns ? "" : String(j.result ?? "").trim(), session: typeof j.session_id === "string" ? j.session_id : undefined };
@@ -427,6 +431,16 @@ export function applyProposal(repo: string, p: Proposal, sh: Sh = realSh): { url
     if (!ok(r)) throw new Error(`gh pr review : ${r.stderr.trim().slice(0, 300)}`);
     return {};
   }
+  if (p.type === "close") {
+    // one click closes the list it showed, each with its comment; one that fails doesn't stop the others
+    const failed: string[] = [];
+    for (const pr of p.prs) {
+      const r = gh(sh, repo, ["pr", "close", String(pr.number), "--comment", pr.comment], { timeout: 60_000 });
+      if (!ok(r)) failed.push(`#${pr.number}`);
+    }
+    if (failed.length === p.prs.length) throw new Error(`gh pr close : ${failed.join(", ")}`);
+    return {};
+  }
   const r = gh(sh, repo, ["issue", "comment", String(p.issue), "--body-file", "-"], { input: p.body, timeout: 120_000 });
   if (!ok(r)) throw new Error(`gh issue comment : ${r.stderr.trim().slice(0, 300)}`);
   return { url: r.stdout.trim().split("\n").pop() };
@@ -485,6 +499,11 @@ export function watchReport(config: BrainConfig, id: string, checks: WatchCheck[
 // ── Ship Log: the week's commits ──────────────────────────────────────────────
 
 export function commitsSince(repo: string, since: Date, sh: Sh = realSh): string {
-  const r = sh("git", ["log", `--since=${since.toISOString()}`, "--no-merges", "--pretty=format:- %s (%h, %ad)", "--date=short", "-n", "150"], { cwd: repo });
+  // The local clone is often behind GitHub: what was merged there this week counts too, so read
+  // the remote's default branch when there is one (a failed fetch keeps what is already known).
+  sh("git", ["fetch", "--quiet", "origin"], { cwd: repo, timeout: 30_000 });
+  const up = sh("git", ["rev-parse", "--verify", "--quiet", "origin/HEAD"], { cwd: repo });
+  const ref = ok(up) && up.stdout.trim() ? "origin/HEAD" : "HEAD";
+  const r = sh("git", ["log", ref, `--since=${since.toISOString()}`, "--no-merges", "--pretty=format:- %s (%h, %ad)", "--date=short", "-n", "150"], { cwd: repo });
   return ok(r) && r.stdout.trim() ? r.stdout.trim() : "- aucun";
 }
